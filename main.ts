@@ -28,6 +28,9 @@ function checkLine(line: string): void {
   if (line.includes("  ")) {
     throw new Error("entry line contains double spaces");
   }
+  if (line.includes("\t")) {
+    throw new Error("entry line contains a tab");
+  }
   for (const ch of line) {
     const code = ch.codePointAt(0) ?? 0;
     if (code < 0x20 || code === 0x7f) {
